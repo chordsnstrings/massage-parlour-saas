@@ -8,8 +8,9 @@ Platform invoices that the owner sends by hand, outside the app's console billin
 | --- | --- | --- | --- |
 | SM-INV-2026-013 (dated 9 Oct 2026; was 001) | Be Relax Massage Center and Spa LLC | Premium setup at the Standard price: 14,000 − 5,000 special offer = 9,000; **paid in full**, balance 0 | AED 9,000 |
 | SM-INV-2026-014 (dated 1 Nov 2026; was 002) | Be Relax Massage Center and Spa LLC | November monthly fee (period 1–30 Nov 2026, one month): Premium at the full AED 3,000, **no special offer on the monthly fee** (owner 2026-11-01); **PAID in full on 18 Nov 2026** (owner 2026-11-18; was NOT PAID, due 10 Nov), then AED 3,000 by the 10th of every month | AED 3,000 |
+| SM-INV-2026-015 (dated 1 Dec 2026) | Be Relax Massage Center and Spa LLC | December monthly fee (period 1–31 Dec 2026): Premium AED 3,000, same as 014, no special offer; **NOT PAID**, due by 10 Dec 2026 (issued 2026-12-08) | AED 3,000 |
 
-Owner 2026-11-01: the setup invoice (013) is **PAID** in green (stamp, status, amount paid, balance 0); the November invoice (014) is **NOT PAID** in red (stamp, status, due, total row, payment line). On 2026-11-18 the owner marked 014 **PAID** (green, paid 18 Nov 2026, balance 0). Invoice numbers continue from 013 (owner 2026-11-01): the next is **SM-INV-2026-015**.
+Owner 2026-11-01: the setup invoice (013) is **PAID** in green (stamp, status, amount paid, balance 0); the November invoice (014) is **NOT PAID** in red (stamp, status, due, total row, payment line). On 2026-11-18 the owner marked 014 **PAID** (green, paid 18 Nov 2026, balance 0). Invoice numbers continue from 013 (owner 2026-11-01): next after 015 is **SM-INV-2026-016**.
 
 ## Owner's rules for these invoices
 
@@ -38,5 +39,5 @@ Owner 2026-11-01: the setup invoice (013) is **PAID** in green (stamp, status, a
 - **`word/`:** editable Word templates for the owner, with [bracketed] fields. Word doesn't add up the amounts, so totals are typed by hand.
   - To rebuild them: `cd docs/billing/word && NODE_PATH=$(npm root -g) node make.cjs`. It uses `docx`, which the docx skill preinstalls.
   - To check the layout: convert to PDF with LibreOffice, then `pdftoppm`.
-- **`pdf-html/`:** the HTML sources of the PDFs that were sent: the two Be Relax invoices (`be-relax-setup-SM-INV-2026-013.html`, `be-relax-nov-SM-INV-2026-014.html`) and the general proforma (`proforma.html`).
+- **`pdf-html/`:** the HTML sources of the PDFs that were sent: the Be Relax invoices (`be-relax-setup-SM-INV-2026-013.html`, `be-relax-nov-SM-INV-2026-014.html`, `be-relax-dec-SM-INV-2026-015.html`) and the general proforma (`proforma.html`).
   - To render one: `node render.mjs "$PWD/<file>.html" out.pdf out.png`. It uses Playwright Chromium and adds the page footer ("Page x of y").
