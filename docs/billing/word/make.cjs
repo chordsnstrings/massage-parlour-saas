@@ -35,7 +35,6 @@ function header() {
   const right = [
     p(t('Spa Management', { bold: true }), { align: AlignmentType.RIGHT }),
     p(t('Lia97 FZC-LLC', { bold: true }), { align: AlignmentType.RIGHT }),
-    p(t('RAKEZ, Ras Al Khaimah, UAE', { size: 17, color: MUTED }), { align: AlignmentType.RIGHT }),
     p(t('+971 50 315 3267 · +971 50 192 4021', { size: 17, color: MUTED }), { align: AlignmentType.RIGHT }),
     p(t('ask@spamanagement.co · spamanagement.co', { size: 17, color: MUTED }), { align: AlignmentType.RIGHT }),
   ]

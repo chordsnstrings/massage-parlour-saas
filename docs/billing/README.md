@@ -8,15 +8,15 @@ Platform invoices that the owner sends by hand, outside the app's console billin
 | --- | --- | --- | --- |
 | SM-INV-2026-013 (dated 9 Oct 2026; was 001) | Be Relax Massage Center and Spa LLC | Premium setup at the Standard price: 14,000 − 5,000 special offer = 9,000; **paid in full**, balance 0 | AED 9,000 |
 | SM-INV-2026-014 (dated 1 Nov 2026; was 002) | Be Relax Massage Center and Spa LLC | November monthly fee (period 1–30 Nov 2026, one month): Premium at the full AED 3,000, **no special offer on the monthly fee** (owner 2026-11-01); **PAID in full on 18 Nov 2026** (owner 2026-11-18; was NOT PAID, due 10 Nov), then AED 3,000 by the 10th of every month | AED 3,000 |
-| SM-INV-2026-015 (dated 1 Dec 2026) | Be Relax Massage Center and Spa LLC | December monthly fee (period 1–31 Dec 2026): Premium AED 3,000, same as 014, no special offer; **NOT PAID**, due by 10 Dec 2026 (issued 2026-12-08) | AED 3,000 |
+| SM-INV-2026-015 (dated 1 Dec 2026) | Be Relax Massage Center and Spa LLC | December monthly fee (period 1–31 Dec 2026): Premium AED 3,000, same as 014, no special offer; **PAID in full on 18 Dec 2026** (owner 2026-12-08: payment date as given) | AED 3,000 |
 
 Owner 2026-11-01: the setup invoice (013) is **PAID** in green (stamp, status, amount paid, balance 0); the November invoice (014) is **NOT PAID** in red (stamp, status, due, total row, payment line). On 2026-11-18 the owner marked 014 **PAID** (green, paid 18 Nov 2026, balance 0). Invoice numbers continue from 013 (owner 2026-11-01): next after 015 is **SM-INV-2026-016**.
 
 ## Owner's rules for these invoices
 
-- **Seller from 2026-11-15 (R48, done):** legal name **Lia97 FZC-LLC**, "RAKEZ, Ras Al Khaimah, UAE", no licence number; "Powered by" = the Lia97 logo (sent 2026-11-15); the official-invoice line names Lia97 FZC-LLC; 013 + 014 reissued under it (same numbers, amounts, status; PDFs sent to the owner 2026-11-15). The 1997labs rule below applied before.
-- **Seller:** "Spa Management", legal name **Lia97 FZC-LLC**, "RAKEZ, Ras Al Khaimah, UAE", ask@spamanagement.co · spamanagement.co, and our phone numbers +971 50 315 3267 · +971 50 192 4021 (owner 2026-11-01; Lia97 + its address from 2026-11-15, R48; 1997labs before).
-  - No other city or country under the seller.
+- **Seller from 2026-11-15 (R48, done):** legal name **Lia97 FZC-LLC**, no address (owner 2026-12-08 removed "RAKEZ, Ras Al Khaimah, UAE" from all invoices), no licence number; "Powered by" = the Lia97 logo (sent 2026-11-15); the official-invoice line names Lia97 FZC-LLC; 013 + 014 reissued under it (same numbers, amounts, status; PDFs sent to the owner 2026-11-15). The 1997labs rule below applied before.
+- **Seller:** "Spa Management", legal name **Lia97 FZC-LLC**, ask@spamanagement.co · spamanagement.co, and our phone numbers +971 50 315 3267 · +971 50 192 4021 (owner 2026-11-01; Lia97 + its address from 2026-11-15, R48; 1997labs before).
+  - No address, city or country under the seller (owner 2026-12-08).
   - Don't add bank details or the client's domain.
 - **Logos:** the SM logo, with "Powered by" and the Lia97 logo under it on the left (`pdf-html/lia97-logo.svg`, `word/lia97-logo.png`); the company block goes on the right.
 - **No VAT:** don't mention VAT anywhere, including on the features list.
