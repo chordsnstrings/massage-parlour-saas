@@ -34,7 +34,7 @@ function header() {
   const left = [p(sm), p([t('Powered by  ', { size: 16, color: MUTED }), lia97])]
   const right = [
     p(t('Spa Management', { bold: true }), { align: AlignmentType.RIGHT }),
-    p(t('Lia97 FZC-LLC', { bold: true }), { align: AlignmentType.RIGHT }),
+    p(t('Lia97 FZE LLC', { bold: true }), { align: AlignmentType.RIGHT }),
     p(t('+971 50 315 3267 · +971 50 192 4021', { size: 17, color: MUTED }), { align: AlignmentType.RIGHT }),
     p(t('ask@spamanagement.co · spamanagement.co', { size: 17, color: MUTED }), { align: AlignmentType.RIGHT }),
   ]
@@ -95,18 +95,18 @@ function totalRow(label, amount, o = {}) {
 const h2 = (s) => p(t(s, { bold: true, size: 24, color: GREEN }), { before: 200, after: 80 })
 const note = (s) => p(t(s, { size: 17, color: MUTED }), { before: 80, after: 80 })
 const bullet = (runs) => p(Array.isArray(runs) ? runs : [t(runs, { size: 18 })], { bullet: true, after: 30 })
-const official = () => p(t('This is an official invoice issued by Lia97 FZC-LLC (Spa Management); no stamp or signature is needed.', { size: 14, color: MUTED }), { align: AlignmentType.CENTER, before: 240 })
+const official = () => p(t('This is an official invoice issued by Lia97 FZE LLC (Spa Management); no stamp or signature is needed.', { size: 14, color: MUTED }), { align: AlignmentType.CENTER, before: 240 })
 
 function footer() {
   return new Footer({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: W }], children: [
-    t('Spa Management · ask@spamanagement.co · Powered by Lia97 FZC-LLC · spamanagement.co', { size: 14, color: MUTED }),
+    t('Spa Management · ask@spamanagement.co · Powered by Lia97 FZE LLC · spamanagement.co', { size: 14, color: MUTED }),
     new TextRun({ text: '\tPage ', font: FONT, size: 14, color: MUTED }), new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 14, color: MUTED }), new TextRun({ text: ' of ', font: FONT, size: 14, color: MUTED }), new TextRun({ children: [PageNumber.TOTAL_PAGES], font: FONT, size: 14, color: MUTED }),
   ] })] })
 }
 
 function doc(children) {
   return new Document({ styles: { default: { document: { run: { font: FONT, size: 14, color: MUTED } } } },
-    creator: 'Lia97 FZC-LLC',
+    creator: 'Lia97 FZE LLC',
     numbering: { config: [{ reference: 'bullets', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 360, hanging: 240 } }, run: { size: 19, color: INK } } }] }] },
     sections: [{ properties: { page: { margin: { top: 1000, bottom: 1000, left: 1134, right: 1134 } } }, footers: { default: footer() }, children }],
   })

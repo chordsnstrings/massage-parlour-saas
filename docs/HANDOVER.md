@@ -45,7 +45,7 @@ the existing flow.
 - **Optional "AI key" card** in Console → Settings, so the AI key (`ARK_API_KEY`) is set like the Google/Meta keys (~1.5 h).
 
 **Owner setup (no code):**
-- **Lia97 FZC-LLC (R48):** Console → Settings → Company shows the seller on app invoices: legal name Lia97 FZC-LLC,
+- **Lia97 FZE LLC (R48):** Console → Settings → Company shows the seller on app invoices: legal name Lia97 FZE LLC,
   address RAKEZ, Ras Al Khaimah, UAE. Meta (Business Verification, both apps) and Google (Cloud project, OAuth
   consent screen) are verified under the owner's other business **ads-wise.com** (owner 2026-11-15), not Lia97.
 - **Be Relax data reset (R40):** only when the owner says so (warn Be Relax first): Console → Spas → BE RELAX → "Reset spa data".
