@@ -11,6 +11,11 @@ auditConfig:
   ignoreGhsas: []
 # 2026-10-31 audit: transitive fixes. happy-dom is only a declared dependency of @puckeditor/core (its dist never
 # imports it), so the 21.x major is safe; body-parser comes via @modelcontextprotocol/sdk > express.
+# 2026-12-11 audit (guards red since 18 Nov): cross-spawn via @modelcontextprotocol/sdk, unzipper via exceljs, ws via
+# happy-dom; each pinned to the patched release of the same major.
 overrides:
   happy-dom: ^21.0.4
   body-parser: ^2.4.0
+  cross-spawn: ^7.1.2
+  unzipper: ^0.12.5
+  ws@>=8.0.0 <8.23.0: ^8.23.2
