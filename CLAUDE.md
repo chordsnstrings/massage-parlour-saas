@@ -172,6 +172,11 @@ Next.js 16 (`proxy.ts`, not `middleware.ts`) · Tailwind 4 (logical utilities fo
 - Worker bundle (R37): esbuild single file, banner `createRequire as __workerCreateRequire`, `--external:sharp` (run
   image has no node_modules: no image processing in worker jobs). CI "Worker bundle starts" + update.sh
   `worker_health` guard it; a crash there once went unnoticed 10 days (web stays up, alerts live in the worker).
+- Worker image pins `node:22-alpine3.23` (PR #81): the droplet builds with `--pull`, and Alpine 3.25 dropped
+  `postgresql16-client`, so every deploy failed + rolled back for days while CI stayed green (CI never builds the
+  images). If `/api/health` keeps the old release after a promote, build the images locally (sandbox: `--network host`
+  + proxy CA) before guessing. The client must match `postgres:16`. Also: a test with a fixed `t0` must pass `now`
+  everywhere (instagram.test.ts broke on 2026-12-05 when its 60-day token "expired").
 - `platformDb()` only in platform code paths (auth, super-admin, host lookup, signup, invitations, cross-tenant member lists);
   tenant data always via `withTenant()`. Never import client-module helpers into server components.
 - Deploys: the droplet's `spa-update` timer deploys **`deploy/green`** every 2 min and rebuilds: CI's `promote` job moves
