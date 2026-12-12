@@ -374,6 +374,7 @@ describe('ingest and replies', () => {
       ...base,
       sender: 'staff',
       fetch: bad.fetch,
+      now: new Date(t0.getTime() + 3600_000),
     })
     expect(failed.ok).toBe(false)
     expect(bad.calls[0]!.url).toBe('https://graph.instagram.com/v25.0/c-1/replies')
@@ -389,6 +390,7 @@ describe('ingest and replies', () => {
       ...base,
       sender: 'staff',
       fetch: offline.fetch,
+      now: new Date(t0.getTime() + 3600_000),
     })
     expect(down).toMatchObject({ ok: false, error: expect.stringMatching(/Could not reach Instagram/) })
   })
