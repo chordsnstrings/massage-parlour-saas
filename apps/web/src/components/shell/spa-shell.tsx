@@ -326,7 +326,7 @@ export function SpaShell({
               href={platformHref}
               target="_blank"
               rel="noopener"
-              aria-label="Spa Management, powered by Lia97 FZC-LLC"
+              aria-label="Spa Management, powered by Lia97 FZE LLC"
               className="crm-platform"
             >
               <Logo className="crm-platform-logo" />
