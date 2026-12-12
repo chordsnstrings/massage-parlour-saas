@@ -3,7 +3,7 @@
 # One self-contained bundle: dist/index.js (worker), dist/migrate.js, dist/seed.js. sharp stays external (R37): no
 # worker job processes images, so it isn't installed here; services' lazy `import('sharp')` would throw if one did.
 # CI starts the bundle from a copy without node_modules (ci.yml "Worker bundle starts").
-FROM node:22-alpine AS base
+FROM node:22-alpine3.23 AS base
 RUN corepack enable
 WORKDIR /repo
 
@@ -18,7 +18,8 @@ COPY --from=prune /repo/out/full/ .
 COPY --from=prune /repo/tsconfig.base.json ./
 RUN pnpm --filter @spa/worker build
 
-FROM node:22-alpine AS run
+# Alpine pinned: 3.25 (node:22-alpine since Dec 2026) has no postgresql16-client; the client must match postgres:16.
+FROM node:22-alpine3.23 AS run
 # pg_dump must match the server major version (16).
 RUN apk add --no-cache postgresql16-client && addgroup -S app && adduser -S app -G app
 WORKDIR /app
