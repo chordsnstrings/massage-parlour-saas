@@ -154,6 +154,7 @@ export function configChecks(
       label: 'STRIPE_SECRET_KEY (platform invoices)',
       ok: set(env, 'STRIPE_SECRET_KEY'),
       required: false,
+      detail: sourceDetail(opts.keySources, ['STRIPE_SECRET_KEY']),
       effect: 'Platform invoices can only be paid by cash / bank transfer.',
     },
   ]

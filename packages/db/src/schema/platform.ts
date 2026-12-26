@@ -127,6 +127,9 @@ export const platformSettings = pgTable(
     metaFbAppId: text('meta_fb_app_id'),
     metaFbAppSecretEnc: text('meta_fb_app_secret_enc'),
     metaFbAppSecretLast4: text('meta_fb_app_secret_last4'),
+    /** Stripe secret key for platform-invoice card payments (Checkout), sealed; console value wins over STRIPE_SECRET_KEY. */
+    stripeSecretKeyEnc: text('stripe_secret_key_enc'),
+    stripeSecretKeyLast4: text('stripe_secret_key_last4'),
     /**
      * G12: days after a soft delete when the worker permanently purges a spa (`tenant-auto-purge`).
      * Null = off (default); the console only accepts 30 or more.

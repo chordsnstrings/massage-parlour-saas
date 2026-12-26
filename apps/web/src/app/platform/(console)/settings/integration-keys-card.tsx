@@ -13,6 +13,7 @@ import {
   metaConfig,
   metaUrls,
   resolveIntegrationEnv,
+  stripeConfig,
 } from '@spa/services'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardBody, CardHeader } from '@/components/ui/card'
@@ -20,7 +21,7 @@ import { CopyButton } from '@/components/ui/copy-button'
 import { ActionForm, Field, SubmitButton } from '@/components/ui/form'
 import { Checkbox, Input } from '@/components/ui/input'
 import { canonicalUrls } from '@/server/origin'
-import { saveGoogleKeysAction, saveMetaKeysAction } from '../actions'
+import { saveGoogleKeysAction, saveMetaKeysAction, saveStripeKeyAction } from '../actions'
 
 /** The Google Cloud APIs the platform calls (integrations/google.ts GOOGLE_ENDPOINTS). */
 const GOOGLE_APIS = [
@@ -101,7 +102,7 @@ function RemoveBox({ k, ctx, label }: { k: IntegrationSecretKey; ctx: Ctx; label
 }
 
 /**
- * R29: the Google and Meta app keys, next to the Resend + Turnstile cards. Each key: console value, else the server
+ * R29: the Google and Meta app keys (+ the Stripe secret key), next to the Resend + Turnstile cards. Each key: console value, else the server
  * env. Secrets are write-only (last 4 only). Lists what to register with Google / Meta: canonical-domain URLs only (old
  * platform domains redirect there, so every connect starts on it).
  */
@@ -121,6 +122,7 @@ export async function IntegrationKeysCards() {
   const facebookHalf = ['META_FB_APP_ID', 'META_FB_APP_SECRET'].filter((k) => env[k]?.trim()).length === 1
   const clientId = env.GOOGLE_CLIENT_ID?.trim()
   const oddClientId = clientId && !clientId.endsWith('.apps.googleusercontent.com')
+  const stripe = stripeConfig(env)
   return (
     <>
       <Card data-testid="google-keys">
@@ -416,6 +418,44 @@ export async function IntegrationKeysCards() {
               </p>
             </div>
           </div>
+        </CardBody>
+      </Card>
+      <Card data-testid="stripe-keys">
+        <CardHeader
+          title="Stripe (card payments for platform invoices)"
+          description="Spas pay their platform invoices by card on Stripe Checkout (Billing → Pay by card); the money goes to the Stripe account this key belongs to. A key saved here wins over STRIPE_SECRET_KEY in the server env. Without a key, invoices are paid by bank transfer or cash only."
+          action={
+            <Badge tone={stripe ? 'success' : 'warning'} data-testid="stripe-keys-status">
+              {stripe ? (stripe.test ? 'test mode' : 'live') : 'not configured'}
+            </Badge>
+          }
+        />
+        <CardBody>
+          <ActionForm action={saveStripeKeyAction} className="grid gap-5 sm:grid-cols-2">
+            <Field
+              label="Secret key"
+              name="STRIPE_SECRET_KEY"
+              hint={
+                <SourceNote
+                  k="STRIPE_SECRET_KEY"
+                  ctx={ctx}
+                  missing="Stripe Dashboard → Developers → API keys: a restricted key with Checkout Sessions: Write (or the secret key)."
+                />
+              }
+            >
+              <Input
+                id="STRIPE_SECRET_KEY"
+                name="STRIPE_SECRET_KEY"
+                type="password"
+                autoComplete="off"
+                placeholder="rk_live_… or sk_live_…"
+              />
+            </Field>
+            <RemoveBox k="STRIPE_SECRET_KEY" ctx={ctx} label="Remove the stored key (fall back to env)" />
+            <div className="sm:col-span-2">
+              <SubmitButton>Save Stripe key</SubmitButton>
+            </div>
+          </ActionForm>
         </CardBody>
       </Card>
     </>

@@ -1,6 +1,12 @@
 'use server'
 import { platformDb, platformInvoices } from '@spa/db'
-import { cardPayableInvoice, createInvoiceCheckout, StripeError, stripeConfig } from '@spa/services'
+import {
+  cardPayableInvoice,
+  createInvoiceCheckout,
+  integrationEnv,
+  StripeError,
+  stripeConfig,
+} from '@spa/services'
 import { eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { can, requireMember } from '@/server/access'
@@ -16,7 +22,8 @@ export async function payInvoiceByCardAction(
   const ctx = await requireMember(slug)
   if (!can(ctx, 'billing.view')) return { ok: false, error: 'errors.forbidden' }
   if (ctx.tenant.deletedAt) return { ok: false, error: 'errors.readOnly' }
-  const cfg = stripeConfig()
+  // Console key (Console → Settings → Stripe) over STRIPE_SECRET_KEY in the server env.
+  const cfg = stripeConfig(await integrationEnv())
   if (!cfg) return { ok: false, error: 'billing.error.cardsOff' }
   if (!z.uuid().safeParse(invoiceId).success) return { ok: false, error: 'billing.error.notFound' }
   const db = platformDb()
