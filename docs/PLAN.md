@@ -1587,7 +1587,7 @@ Owner stopped the Track B partner: Claude now owns every track (§14.7 split ret
   "Optional". No WhatsApp messages can be prepared for such a client until a phone is added. Walk-ins unchanged
   (name kept on the booking). Tests: services clients (R43 case), e2e calendar (no-phone booking).
 - **R49 Stripe key in the console (owner 2026-12-26: "link it with stripe" → card payments for platform invoices; "Build
-  Stripe card"; built by the partner session, PR pending):** Console → Settings → Stripe card stores the Stripe secret key
+  Stripe card"; built by the partner session, merged 2026-12-26, PR #86, 45a157e):** Console → Settings → Stripe card stores the Stripe secret key
   like the Google/Meta keys (sealed, last 4 only, audit key names only; console wins over `STRIPE_SECRET_KEY` in the
   server env; `sk_`/`rk_` live or test only, publishable `pk_` refused; badge live / test mode / not configured). The
   spa Billing page "Pay by card" and Checkout use it at once (no redeploy). Stripe account checked 2026-12-26 via the
