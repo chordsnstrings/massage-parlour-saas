@@ -45,7 +45,7 @@ the existing flow.
 - **Optional "AI key" card** in Console → Settings, so the AI key (`ARK_API_KEY`) is set like the Google/Meta keys (~1.5 h).
 
 **Owner setup (no code):**
-- **Stripe (R49, PR #86 merged 2026-12-26):** once it is live, create a restricted key in Stripe (Developers → API keys,
+- **Stripe (R49, PR #86, live 2026-12-26):** create a restricted key in Stripe (Developers → API keys,
   Checkout Sessions: Write) for the Lia97 FZE LLC account and paste it in Console → Settings → Stripe. Never in chat or git.
 - **Lia97 FZE LLC (R48):** Console → Settings → Company shows the seller on app invoices: legal name Lia97 FZE LLC,
   address RAKEZ, Ras Al Khaimah, UAE. Meta (Business Verification, both apps) and Google (Cloud project, OAuth
