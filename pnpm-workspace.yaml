@@ -13,9 +13,12 @@ auditConfig:
 # imports it), so the 21.x major is safe; body-parser comes via @modelcontextprotocol/sdk > express.
 # 2026-12-11 audit (guards red since 18 Nov): cross-spawn via @modelcontextprotocol/sdk, unzipper via exceljs, ws via
 # happy-dom; each pinned to the patched release of the same major.
+# 2026-12-26 audit (PR #86): vite (critical, via vitest as a better-auth peer) to the patched 8.3.x; better-auth
+# 1.7.7 → 1.7.16 (+ @better-auth/utils 0.5.1, one core copy) and papaparse ^5.7.1 in the package files.
 overrides:
   happy-dom: ^21.0.4
   body-parser: ^2.4.0
   cross-spawn: ^7.1.2
   unzipper: ^0.12.5
   ws@>=8.0.0 <8.23.0: ^8.23.2
+  vite: ^8.3.7

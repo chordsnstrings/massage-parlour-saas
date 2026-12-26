@@ -1593,7 +1593,9 @@ Owner stopped the Track B partner: Claude now owns every track (§14.7 split ret
   spa Billing page "Pay by card" and Checkout use it at once (no redeploy). Stripe account checked 2026-12-26 via the
   Stripe connector: **Lia97 FZE LLC** (`acct_1UopWCPFBl2EmGC0`), card payments + payouts active, AED, payouts to
   Mashreq, statement descriptor "LIA97 FZE LLC"; business website listed there is lia97.com. Owner step: create a
-  restricted key (Checkout Sessions: Write) and paste it only into the console card.
+  restricted key (Checkout Sessions: Write) and paste it only into the console card. The same PR fixed the audit
+  guard (new advisories 2026-12-26): better-auth 1.7.16 (+ `@better-auth/utils` 0.5.1), papaparse ^5.7.1, vite override
+  ^8.3.7 (pnpm kept 8.3.3 in the lockfile until vite was added and removed as a root devDependency once).
 - **R48 Legal company = Lia97 FZE LLC (owner 2026-11-14; go + logo 2026-11-15, built by the partner session, PR pending):** the
   platform (not spa websites) is owned and operated by **Lia97 FZE LLC**, address "RAKEZ, Ras Al Khaimah, UAE", no
   licence number shown. Changes: `components/marketing/legal-config.ts` companyName/address (footer "owned and operated
