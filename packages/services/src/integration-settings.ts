@@ -1,4 +1,4 @@
-// R29 Google + Meta app keys saved in the super-admin console (platform_settings, single row), like the Resend and
+// R29 Google + Meta app keys (+ the Stripe secret key, 2026-12-26) saved in the super-admin console (platform_settings, single row), like the Resend and
 // Turnstile keys: secrets are write-only (never returned to the UI, logged or audited; last 4 only), sealed with the
 // same helper. Each key resolves on its own: the console value, else its env variable. Every reader (web, worker,
 // console health) goes through `integrationEnv()`; googleConfig / metaConfig stay pure and take the resolved record.
@@ -21,6 +21,7 @@ export const INTEGRATION_SECRET_KEYS = [
   'META_APP_SECRET',
   'META_WEBHOOK_VERIFY_TOKEN',
   'META_FB_APP_SECRET',
+  'STRIPE_SECRET_KEY',
 ] as const
 export const INTEGRATION_KEYS = [...INTEGRATION_PLAIN_KEYS, ...INTEGRATION_SECRET_KEYS] as const
 export type IntegrationPlainKey = (typeof INTEGRATION_PLAIN_KEYS)[number]
@@ -41,6 +42,7 @@ const SECRET = {
   META_APP_SECRET: ['metaAppSecretEnc', 'metaAppSecretLast4'],
   META_WEBHOOK_VERIFY_TOKEN: ['metaWebhookVerifyTokenEnc', 'metaWebhookVerifyTokenLast4'],
   META_FB_APP_SECRET: ['metaFbAppSecretEnc', 'metaFbAppSecretLast4'],
+  STRIPE_SECRET_KEY: ['stripeSecretKeyEnc', 'stripeSecretKeyLast4'],
 } as const
 
 const COLUMNS = {
@@ -56,6 +58,8 @@ const COLUMNS = {
   metaFbAppId: platformSettings.metaFbAppId,
   metaFbAppSecretEnc: platformSettings.metaFbAppSecretEnc,
   metaFbAppSecretLast4: platformSettings.metaFbAppSecretLast4,
+  stripeSecretKeyEnc: platformSettings.stripeSecretKeyEnc,
+  stripeSecretKeyLast4: platformSettings.stripeSecretKeyLast4,
 }
 type Row = { [K in keyof typeof COLUMNS]: string | null }
 
@@ -189,7 +193,7 @@ export function currentIntegrationKeys(): Promise<IntegrationKeyValues> {
 }
 
 /**
- * THE resolver every Google / Meta reader uses: `env` with console keys over env variables, key by key. Without a
+ * THE resolver every Google / Meta / Stripe reader uses: `env` with console keys over env variables, key by key. Without a
  * platform database (unit tests) or on a database hiccup it is env alone, so a page or job is never blocked.
  */
 export async function integrationEnv(env: Env = process.env): Promise<Env> {

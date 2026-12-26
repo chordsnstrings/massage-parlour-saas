@@ -435,6 +435,13 @@
       "when": 1793564533354,
       "tag": "0061_r40_tenant_resets",
       "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1798245642431,
+      "tag": "0062_swift_wind_dancer",
+      "breakpoints": true
     }
   ]
 }

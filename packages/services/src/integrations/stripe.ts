@@ -8,6 +8,7 @@ import { dubaiToday } from '../documents'
 
 export type StripeConfig = { secretKey: string; test: boolean }
 
+/** Pure: pass `await integrationEnv()` so the console key (Console → Settings → Stripe) wins over the env. */
 export function stripeConfig(env: Record<string, string | undefined> = process.env): StripeConfig | null {
   const key = env.STRIPE_SECRET_KEY?.trim()
   if (!key) return null

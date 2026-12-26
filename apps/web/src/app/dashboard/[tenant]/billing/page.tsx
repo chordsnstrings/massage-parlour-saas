@@ -12,6 +12,7 @@ import {
 import {
   billingAlert,
   getCheckoutSession,
+  integrationEnv,
   StripeError,
   settleCheckoutSession,
   stripeConfig,
@@ -40,7 +41,7 @@ const STANDARD_FEATURES = ['f1Standard', 'f3', 'f5'] as const
 
 /** Card payments started on Stripe Checkout are confirmed by asking Stripe, never by trusting the return URL. */
 async function settlePendingCardPayments(tenantId: string) {
-  const cfg = stripeConfig()
+  const cfg = stripeConfig(await integrationEnv())
   if (!cfg) return
   const db = platformDb()
   const pending = await db
@@ -74,7 +75,7 @@ export default async function BillingPage({
   const { t, fmt } = await getI18n()
   const justPaid = Boolean((await searchParams).paid)
   await settlePendingCardPayments(ctx.tenant.id)
-  const cardsOn = stripeConfig() !== null
+  const cardsOn = stripeConfig(await integrationEnv()) !== null
   const today = todayDubai()
   const { sub, invoices, payments, alert } = await withTenant(ctx.tenant.id, async (tx) => ({
     sub: (await tx.select().from(subscriptions).limit(1))[0],

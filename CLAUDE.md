@@ -67,8 +67,8 @@ https://spamanagement.co since 2026-10-10 (PR #27 + #28; old sslip.io links redi
 - Customer comms = **WhatsApp click-to-send only** (wa.me / web.whatsapp.com / whatsapp:// links). No SMS, no customer email,
   no unofficial WhatsApp automation libraries.
 - AI = BytePlus ModelArk, Seed 2.0 family by default; model IDs live in DB config (`ai_model_config`), never hard-coded.
-- Integration keys (R29): Google / Meta keys come from the console (Company page) or env, key by key, only via services
-  `integrationEnv()` — never `process.env.GOOGLE_*` / `META_*` in feature code. Our own designs' built-in pictures/fonts
+- Integration keys (R29; R49 adds Stripe): Google / Meta / Stripe keys come from the console (Company page) or env, key by key, only via services
+  `integrationEnv()` — never `process.env.GOOGLE_*` / `META_*` / `STRIPE_*` in feature code (`stripeConfig(await integrationEnv())`). Our own designs' built-in pictures/fonts
   live at `apps/web/public/designs/{design}/{sha256-16}.{ext}` (published designs link them: never rename or delete).
 - Infra ≤ USD 50/month: one DO droplet (docker compose: postgres, migrate, web, worker, caddy). DNS at Namecheap (BasicDNS:
   A @ and A * → droplet), no Cloudflare in front (owner 2026-10-10); Caddy issues certificates on demand. Off-site backups:

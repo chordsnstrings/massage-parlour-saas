@@ -441,7 +441,10 @@ PLAN §4 lists `packages/blocks`, `packages/ui` and `packages/config`; they don'
   `integration-settings.ts` `integrationEnv()` = env with each saved console key on top (key by key, 30 s cache,
   `invalidateIntegrationEnv()` on save), passed to the pure `googleConfig(env)` / `metaConfig(env)` (Instagram app) /
   `facebookAppConfig(env)` (Facebook Login, App 2: `META_FB_APP_*` only, both required, no `META_APP_*` fallback, R29) /
-  `facebookConfigId(env)`; service functions with an optional env default to it. `metaSigningSecrets(env)`: webhook / deauthorize / data-deletion accept
+  `facebookConfigId(env)`; service functions with an optional env default to it. R49 (2026-12-26): the same store holds
+  `STRIPE_SECRET_KEY` (secret, `stripe_secret_key_enc` / `_last4`, migration 0062; Stripe card on the same page,
+  `saveStripeKeyAction`, accepts only `sk_`/`rk_` live/test keys) → billing page + `payInvoiceByCardAction` call
+  `stripeConfig(await integrationEnv())`; health row `STRIPE` shows the source. `metaSigningSecrets(env)`: webhook / deauthorize / data-deletion accept
   either app's HMAC. Facebook Page connect is ready only when `metaConfig` and `facebookAppConfig` both resolve (spa
   card, connect action, callback, health row `META_FB`). Redirect URIs: canonical domain only (R29; old platform
   domains redirect). Two Meta apps (R29): App 1 = Instagram API with Instagram Login (`META_APP_*` + verify token),

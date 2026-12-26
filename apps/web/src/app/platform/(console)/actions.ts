@@ -662,7 +662,7 @@ const secretInput = (value: string | null, clear: boolean) => (clear ? null : (v
  */
 async function storeAppKeys(
   userId: string,
-  what: 'google' | 'meta',
+  what: 'google' | 'meta' | 'stripe',
   input: Partial<Record<IntegrationKey, string | null>>,
 ): Promise<ActionResult> {
   const changed = await saveIntegrationKeys(platformDb(), input, userId)
@@ -670,7 +670,9 @@ async function storeAppKeys(
   await audit({ actorUserId: userId, action: `platform.integrations.${what}.updated`, data: changed })
   revalidatePath('/platform/settings')
   revalidatePath('/platform')
-  return ok(what === 'google' ? 'Google keys saved' : 'Meta keys saved')
+  return ok(
+    what === 'google' ? 'Google keys saved' : what === 'meta' ? 'Meta keys saved' : 'Stripe key saved',
+  )
 }
 
 export async function saveGoogleKeysAction(_p: ActionResult, fd: FormData): Promise<ActionResult> {
@@ -687,6 +689,28 @@ export async function saveGoogleKeysAction(_p: ActionResult, fd: FormData): Prom
   return storeAppKeys(user.id, 'google', {
     GOOGLE_CLIENT_ID: d.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET: secretInput(d.GOOGLE_CLIENT_SECRET, d.clear_GOOGLE_CLIENT_SECRET),
+  })
+}
+
+/**
+ * Stripe secret key for platform-invoice card payments (Checkout into the platform company's Stripe account). A
+ * restricted key (rk_) works when it may write Checkout Sessions; a publishable key (pk_) is refused.
+ */
+export async function saveStripeKeyAction(_p: ActionResult, fd: FormData): Promise<ActionResult> {
+  const user = await admin()
+  const parsed = z
+    .object({
+      STRIPE_SECRET_KEY: appKey(255).refine(
+        (v) => !v || /^(sk|rk)_(live|test)_[A-Za-z0-9]+$/.test(v),
+        'A Stripe secret key starts with sk_live_ / rk_live_ (or _test_) — not the publishable pk_ key',
+      ),
+      clear_STRIPE_SECRET_KEY: bool,
+    })
+    .safeParse(formObject(fd))
+  if (!parsed.success) return fromZod(parsed.error)
+  const d = parsed.data
+  return storeAppKeys(user.id, 'stripe', {
+    STRIPE_SECRET_KEY: secretInput(d.STRIPE_SECRET_KEY, d.clear_STRIPE_SECRET_KEY),
   })
 }
 

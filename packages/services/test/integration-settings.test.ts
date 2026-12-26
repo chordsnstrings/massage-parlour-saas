@@ -15,6 +15,7 @@ import {
   metaSigningSecrets,
   resolveIntegrationEnv,
   saveIntegrationKeys,
+  stripeConfig,
 } from '../src'
 
 const { platform } = testDbs()
@@ -28,6 +29,7 @@ const clearAll = {
   META_FB_CONFIG_ID: null,
   META_FB_APP_ID: null,
   META_FB_APP_SECRET: null,
+  STRIPE_SECRET_KEY: null,
 }
 
 describe('console Google + Meta keys (R29)', () => {
@@ -81,6 +83,7 @@ describe('console Google + Meta keys (R29)', () => {
         META_APP_SECRET: { has: true, last4: 'ABCD' },
         META_WEBHOOK_VERIFY_TOKEN: { has: true, last4: '9876' },
         META_FB_APP_SECRET: { has: false, last4: null },
+        STRIPE_SECRET_KEY: { has: false, last4: null },
       },
     })
     expect(await loadIntegrationKeys(platform)).toEqual({
@@ -92,6 +95,7 @@ describe('console Google + Meta keys (R29)', () => {
       META_FB_CONFIG_ID: null,
       META_FB_APP_ID: null,
       META_FB_APP_SECRET: null,
+      STRIPE_SECRET_KEY: null,
     })
 
     // undefined = keep; the same plain value again is not a change; null removes; a string replaces.
@@ -154,6 +158,7 @@ describe('console Google + Meta keys (R29)', () => {
       META_FB_CONFIG_ID: null,
       META_FB_APP_ID: null,
       META_FB_APP_SECRET: null,
+      STRIPE_SECRET_KEY: null,
     })
     await saveIntegrationKeys(platform, { META_APP_SECRET: 'console-meta' }, 'u1')
     expect(metaConfig(resolveIntegrationEnv(await loadIntegrationKeys(platform), env))).toEqual({
@@ -211,6 +216,39 @@ describe('console Google + Meta keys (R29)', () => {
     expect(metaSigningSecrets({ META_APP_SECRET: 'same', META_FB_APP_SECRET: ' same ' })).toEqual(['same'])
     expect(facebookAppConfig({ META_FB_APP_ID: 'fb', META_APP_ID: 'ig' })).toBeNull()
     expect(metaSigningSecrets({})).toEqual([])
+  })
+
+  it('Stripe secret key (platform-invoice card payments): sealed, last 4 only, console over env', async () => {
+    vi.stubEnv('APP_ENCRYPTION_KEY', KEY)
+    const env = { STRIPE_SECRET_KEY: 'sk_test_envKey1111' }
+    expect(stripeConfig(resolveIntegrationEnv(null, env))).toEqual({
+      secretKey: 'sk_test_envKey1111',
+      test: true,
+    })
+    expect(
+      await saveIntegrationKeys(platform, { STRIPE_SECRET_KEY: 'rk_live_consoleKey9Q7Z' }, 'u1'),
+    ).toEqual({
+      set: ['STRIPE_SECRET_KEY'],
+      removed: [],
+    })
+    const [row] = await platform.select().from(platformSettings).where(eq(platformSettings.id, 1))
+    expect(row?.stripeSecretKeyEnc).toBeTruthy()
+    expect(row?.stripeSecretKeyEnc).not.toContain('consoleKey')
+    expect((await integrationKeysStatus(platform)).secrets.STRIPE_SECRET_KEY).toEqual({
+      has: true,
+      last4: '9Q7Z',
+    })
+    const saved = await loadIntegrationKeys(platform)
+    expect(stripeConfig(resolveIntegrationEnv(saved, env))).toEqual({
+      secretKey: 'rk_live_consoleKey9Q7Z',
+      test: false,
+    })
+    expect(integrationKeySources(saved, env).STRIPE_SECRET_KEY).toBe('console')
+    // Removed in the console → the env key again; neither → card payments off.
+    await saveIntegrationKeys(platform, { STRIPE_SECRET_KEY: null }, 'u1')
+    const cleared = await loadIntegrationKeys(platform)
+    expect(stripeConfig(resolveIntegrationEnv(cleared, env))?.secretKey).toBe('sk_test_envKey1111')
+    expect(stripeConfig(resolveIntegrationEnv(cleared, {}))).toBeNull()
   })
 
   it('an undecryptable secret counts as unset (env fallback); the cached source re-reads after invalidate', async () => {
